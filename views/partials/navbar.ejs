@@ -1,0 +1,67 @@
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" integrity="sha512-Evv84Mr4kqVGRNSgIGL/F/aIDqQb7xQ2vcrdIwxfjThSH8CSR7PBEakCr51Ck+w+/U6swU2Im1vVX0SVk9ABhg==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+
+<nav class="bg-gradient-to-r from-indigo-800 to-blue-400 text-white shadow-md sticky top-0 z-50 p-2">
+  <div class="max-w-7xl mx-auto px-2 sm:px-4 lg:px-6">
+    <div class="flex justify-between items-center h-12">
+      <!-- Logo and Links -->
+      <div class="flex items-center">
+        <a href="/" class="text-lg font-bold text-white hover:text-red-500 transition">Campus</a>
+        <a href="/" class="text-lg font-bold text-yellow-300 hover:text-red-500 transition">Hub</a>
+        <div class="hidden md:flex md:ml-6 space-x-4 text-sm">
+          <a href="/" class="hover:text-blue-300 transition">Home</a>
+          <% if (user) { %>
+             <a href="/dashboard" class="hover:text-blue-300 transition">Dashboard</a>
+            <a href="/upload" class="hover:text-blue-300 transition">Upload</a>
+            <a href="/notes" class="hover:text-blue-300 transition">My Notes</a>
+          <% } %>
+        </div>
+      </div>
+
+      <!-- Auth buttons -->
+      <div class="hidden md:flex space-x-3 items-center text-sm">
+        <% if (user) { %>
+          <span class="text-gray-300"><a href="/user/<%= user._id %>" class="hover:text-red-300 p-2 transition"><i class="fa-solid fa-circle-user fa-2x"></i></a></span>
+          <a href="/logout" class="bg-red-500 hover:bg-red-600 px-3 py-1 rounded-md transition">Logout</a>
+        <% } else { %>
+          <a href="#" onclick="openPopup('/login')" class="bg-blue-500 hover:bg-blue-600 px-3 py-1 rounded-md transition">Login</a>
+          <a href="#" onclick="openPopup('/register')" class="bg-green-500 hover:bg-green-600 px-3 py-1 rounded-md transition">Register</a>
+        <% } %>
+      </div>
+
+      <!-- Mobile menu button -->
+      <div class="md:hidden">
+        <button id="mobile-menu-button" class="text-white focus:outline-none">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Mobile Menu -->
+  <div id="mobile-menu" class="hidden md:hidden px-4 pb-3 space-y-2 text-sm font-medium">
+    <a href="/" class="block text-gray-300 hover:text-white transition">🏠 Home</a>
+    <% if (user) { %>
+       <a href="/user/<%= user._id %>" class="block text-gray-300 hover:text-white transition">
+      <i class="fa-solid fa-circle-user"></i> <%= user.name %>
+    </a>
+      <a href="/upload" class="block text-gray-300 hover:text-white transition">📤 Upload</a>
+      <a href="/notes" class="block text-gray-300 hover:text-white transition">📝 My Notes</a>
+      <a href="/logout" class="block text-red-400 hover:text-white transition">🚪 Logout</a>
+    <% } else { %>
+      <a href="#" onclick="openPopup('/login')" class="block text-blue-400 hover:text-white transition ">🔐 Login</a>
+      <a href="#" onclick="openPopup('/register')" class="block text-green-400 hover:text-white transition text-center">🧾 Register</a>
+    <% } %>
+  </div>
+
+  <script>
+    const btn = document.getElementById("mobile-menu-button");
+    const menu = document.getElementById("mobile-menu");
+
+    btn.addEventListener("click", () => {
+      menu.classList.toggle("hidden");
+    });
+  </script>
+</nav>

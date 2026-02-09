@@ -1,0 +1,10 @@
+<!-- views/partials/login-popup.ejs -->
+ <script src="https://cdn.tailwindcss.com"></script>
+
+<h2 class="text-xl font-bold mb-4 text-center">Login</h2>
+
+<form action="/login" method="POST" class="space-y-4">
+  <input name="email" type="email" placeholder="Email" required class="w-full p-2 border rounded" />
+  <input name="password" type="password" placeholder="Password" required class="w-full p-2 border rounded" />
+  <button class="bg-blue-600 text-white px-4 py-2 rounded w-full hover:bg-blue-700">Login</button>
+</form>

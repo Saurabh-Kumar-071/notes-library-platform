@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Dashboard</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          animation: {
+            fadeIn: "fadeIn 1s ease-in-out",
+          },
+          keyframes: {
+            fadeIn: {
+              "0%": { opacity: 0, transform: "translateY(10px)" },
+              "100%": { opacity: 1, transform: "translateY(0)" },
+            },
+          },
+        },
+      }
+    }
+  </script>
+</head>
+<body class="bg-gradient-to-br from-gray-100 to-blue-50 min-h-screen font-sans">
+  <%- include("partials/navbar", { user: user }) %>
+
+  <div class="max-w-5xl mx-auto mt-12 p-6 bg-white shadow-2xl rounded-2xl animate-fadeIn">
+    <h2 class="text-3xl font-extrabold mb-6 text-gray-800 tracking-tight">
+      👋 Welcome, <span class="text-blue-600"><%= user.name %></span>!
+    </h2>
+
+    <!-- Stats -->
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-10">
+      <div class="bg-blue-100 p-5 rounded-xl text-center shadow hover:shadow-lg transition duration-300 transform hover:-translate-y-1">
+        <h3 class="text-3xl font-bold text-blue-700"><%= stats.totalNotes %></h3>
+        <p class="text-gray-800 mt-1 font-medium">Notes Uploaded</p>
+      </div>
+      <div class="bg-red-100 p-5 rounded-xl text-center shadow hover:shadow-lg transition duration-300 transform hover:-translate-y-1">
+        <h3 class="text-3xl font-bold text-red-600"><%= stats.totalLikes %></h3>
+        <p class="text-gray-800 mt-1 font-medium">Total Likes</p>
+      </div>
+      <div class="bg-yellow-100 p-5 rounded-xl text-center shadow hover:shadow-lg transition duration-300 transform hover:-translate-y-1">
+        <h3 class="text-3xl font-bold text-yellow-600"><%= stats.avgRating %>⭐</h3>
+        <p class="text-gray-800 mt-1 font-medium">Average Rating</p>
+      </div>
+    </div>
+
+    <!-- Recent Notes -->
+    <h3 class="text-2xl font-semibold text-gray-800 mb-4 border-b pb-2">📝 Recent Notes</h3>
+    <% if (notes.length === 0) { %>
+      <p class="text-gray-500 italic">You haven't uploaded any notes yet.</p>
+    <% } else { %>
+      <ul class="space-y-3">
+        <% notes.slice(0, 5).forEach(note => { %>
+          <li class="bg-gray-50 p-4 rounded-xl border border-gray-200 shadow-sm flex justify-between items-center transition-all duration-300 hover:bg-blue-50 hover:shadow-md">
+            <div>
+              <p class="font-semibold text-gray-700"><%= note.title %></p>
+              <p class="text-sm text-gray-500"><%= note.subject %></p>
+            </div>
+            <a href="/notes" class="text-blue-600 hover:text-blue-800 font-medium text-sm">View ➜</a>
+          </li>
+        <% }) %>
+      </ul>
+    <% } %>
+  </div>
+</body>
+</html>

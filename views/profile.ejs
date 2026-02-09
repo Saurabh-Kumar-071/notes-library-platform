@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title><%= profileUser.name %>'s Profile</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-100">
+
+  <%- include("partials/navbar", { user: user }) %>
+
+  <!-- Profile Header -->
+  <div class="max-w-5xl mx-auto mt-10 p-6">
+    <div class="bg-white p-6 rounded-lg shadow flex items-center space-x-6">
+      <!-- Profile Picture -->
+      <img src="<%= profileUser.profilePic %>" alt="Profile Picture"
+           class="w-24 h-24 rounded-full border-4 border-blue-500 shadow-md" />
+
+      <!-- User Info -->
+      <div>
+        <h2 class="text-3xl font-bold mb-1 text-gray-800"><%= profileUser.name %></h2>
+        <p class="text-gray-600">📧 <%= profileUser.email %></p>
+        <p class="text-gray-700 mt-2">📝 Notes Uploaded: <span class="font-semibold"><%= notes.length %></span></p>
+
+        <!-- Bonus Buttons -->
+        <div class="mt-4 space-x-3">
+          <button class="px-4 py-2 bg-blue-600 text-white rounded hover:bg-blue-700 transition">Follow</button>
+          <button class="px-4 py-2 bg-gray-200 text-gray-800 rounded hover:bg-gray-300 transition">Message</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Notes List -->
+    <h3 class="text-2xl font-semibold mt-10 mb-4 text-gray-800 text-center">📚 Uploaded Notes</h3>
+
+    <% if (notes.length === 0) { %>
+      <p class="text-gray-500">No notes uploaded yet.</p>
+    <% } %>
+
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+      <% notes.forEach(note => { %>
+        <div class="bg-white p-4 shadow rounded">
+          <h4 class="text-lg font-semibold mb-1 text-gray-900"><%= note.title %></h4>
+          <p class="text-sm text-gray-600 mb-1">Subject: <%= note.subject %></p>
+          <p class="text-sm text-gray-700 mb-3">
+            <%= note.description.length > 100 ? note.description.slice(0, 100) + "..." : note.description %>
+          </p>
+          <button onclick="openPDFModal('/<%= note.filePath %>')" 
+                  class="inline-block bg-blue-500 text-white px-4 py-2 rounded hover:bg-blue-600 transition">
+            View PDF
+          </button>
+        </div>
+      <% }) %>
+    </div>
+  </div>
+
+  <!-- PDF Modal -->
+  <div id="pdfModal" class="fixed inset-0 bg-black bg-opacity-60 hidden z-50 flex justify-center items-center">
+    <div class="bg-white rounded-lg shadow-lg relative w-11/12 max-w-4xl h-[80%]">
+      <button onclick="closePDFModal()" 
+              class="absolute top-2 right-3 text-black text-xl font-bold hover:text-red-500">
+        &times;
+      </button>
+      <iframe id="pdfViewer" class="w-full h-full rounded-b-lg" src="" frameborder="0"></iframe>
+    </div>
+  </div>
+
+  <script>
+    function openPDFModal(pdfPath) {
+      document.getElementById('pdfViewer').src = pdfPath;
+      document.getElementById('pdfModal').classList.remove('hidden');
+    }
+
+    function closePDFModal() {
+      document.getElementById('pdfModal').classList.add('hidden');
+      document.getElementById('pdfViewer').src = '';
+    }
+  </script>
+
+</body>
+</html>

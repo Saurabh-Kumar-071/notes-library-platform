@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CampusHub - Home</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+</head>
+<body class="bg-gray-200 text-gray-800 p-0 m-0">
+
+  <!-- Navbar -->
+  <%- include("partials/navbar", { user: user }) %>
+
+  <!-- Hero Section with Auto-Sliding Background -->
+<section id="heroSection" class="relative text-amber-200 py-24 px-6 text-center bg-cover bg-no-repeat bg-center transition-all duration-1000 ease-in-out h-[450px] "
+  style="background-image: url('/images/hero1.jpg');">
+  
+  <!-- Overlay (optional for dark tint) -->
+  <div class="absolute inset-0 bg-black bg-opacity-50 z-0"></div>
+
+  <!-- Content -->
+  <div class="relative z-10 max-w-3xl mx-auto">
+    <h1 class="text-4xl sm:text-5xl font-bold mb-4">Welcome to CampusHub</h1>
+    <p class="text-lg sm:text-xl mb-6">Your one-stop solution to upload, share & explore study notes!</p>
+
+    <% if (user) { %>
+      <a href="/upload"
+        class="inline-block bg-yellow-400 text-black px-6 py-3 rounded-full text-lg font-medium hover:bg-yellow-300 transition">
+        Upload a Note
+      </a>
+    <% } else { %>
+      <a href="#" onclick="openPopup('/register')"
+        class="inline-block bg-white text-blue-700 px-6 py-3 rounded-full text-lg font-medium hover:bg-gray-200 transition">
+        Join Now
+      </a>
+    <% } %>
+  </div>
+</section>
+
+
+  <!-- Recent Notes Section -->
+  <section class="max-w-6xl mx-auto px-4 py-12">
+    <h2 class="text-3xl font-bold text-center mb-10">📄 Recent Notes</h2>
+
+    <% if (recentNotes && recentNotes.length === 0) { %>
+      <p class="text-center text-gray-600">No notes have been uploaded yet.</p>
+    <% } else { %>
+      <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-8">
+        <% recentNotes.forEach(note => { %>
+          <div class="bg-gray-300 p-5 rounded-xl shadow-md border border-gray-200 ">
+            <h3 class="text-xl font-semibold text-indigo-800 mb-2"><%= note.title %></h3>
+            <p class="text-sm text-gray-600 mb-1"><strong>📘 Subject:</strong> <%= note.subject %></p>
+            <p class="text-xs text-gray-500 mb-2">
+              👤 <a href="/user/<%= note.uploadedBy._id %>" class="text-blue-600 hover:underline"><%= note.uploadedBy.name %></a>
+            </p>
+            <p class="text-sm text-gray-700 mb-4">
+              <%= note.description.length > 80 ? note.description.slice(0, 80) + "..." : note.description %>
+            </p>
+            <a href="/notes" class="inline-block text-blue-600 text-sm hover:underline">🔍 View More</a>
+          </div>
+        <% }) %>
+      </div>
+    <% } %>
+  </section>
+ 
+<!-- footer -->
+
+   <footer class="bg-gray-900 text-gray-300 pt-10 pb-6 mt-16">
+  <div class="max-w-7xl mx-auto px-6 grid grid-cols-1 md:grid-cols-4 gap-8">
+
+    <!-- Brand / About -->
+    <div>
+      <h3 class="text-xl font-bold text-white mb-4">📘 CampusHub</h3>
+      <p class="text-sm leading-6 text-gray-400">
+        A centralized platform where NIT, IIT, and Medical students share and discover academic resources — notes, papers, and projects.
+      </p>
+    </div>
+
+    <!-- Navigation Links -->
+    <div>
+      <h4 class="text-lg font-semibold text-white mb-3">Quick Links</h4>
+      <ul class="space-y-2 text-sm">
+        <li><a href="/" class="hover:underline hover:text-white">Home</a></li>
+        <li><a href="/notes" class="hover:underline hover:text-white">Browse Notes</a></li>
+        <li><a href="/upload" class="hover:underline hover:text-white">Upload</a></li>
+        <li><a href="/login" class="hover:underline hover:text-white">Login</a></li>
+        <li><a href="/register" class="hover:underline hover:text-white">Register</a></li>
+      </ul>
+    </div>
+
+    <!-- Contact Info -->
+    <div>
+      <h4 class="text-lg font-semibold text-white mb-3">Contact</h4>
+      <ul class="text-sm space-y-2">
+        <li>Email: <a href="mailto:support@campushub.com" class="hover:text-white">support@campushub.com</a></li>
+        <li>Phone: <a href="tel:+911234567890" class="hover:text-white">+91 123-456-7890</a></li>
+        <li>Location: NIT Patna, India</li>
+      </ul>
+    </div>
+
+    <!-- Newsletter -->
+    <div>
+      <h4 class="text-lg font-semibold text-white mb-3">📬 Stay Updated</h4>
+      <p class="text-sm mb-2 text-gray-400">Subscribe for new notes & updates.</p>
+      <form class="flex">
+        <input type="email" placeholder="Your email"
+          class="w-full px-3 py-2 rounded-l bg-gray-800 border border-gray-600 text-sm text-white placeholder-gray-400 focus:outline-none">
+        <button type="submit"
+          class="bg-blue-600 text-white px-4 rounded-r hover:bg-blue-700 text-sm">Subscribe</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Bottom Bar -->
+  <div class="border-t border-gray-700 mt-8 pt-4 text-center text-sm text-gray-500">
+    <div class="flex flex-col md:flex-row justify-between items-center max-w-7xl mx-auto px-6">
+      <p>© <%= new Date().getFullYear() %> CampusHub. All rights reserved.</p>
+      <div class="flex gap-4 mt-2 md:mt-0">
+        <a href="https://github.com" target="_blank" class="hover:text-white"><i class="fa-brands fa-github"></i></a>
+        <a href="https://linkedin.com" target="_blank" class="hover:text-white"><i class="fa-brands fa-linkedin"></i></a>
+        <a href="https://twitter.com" target="_blank" class="hover:text-white"><i class="fa-brands fa-x-twitter"></i></a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+
+
+
+
+  <!-- Login/Register Modal -->
+  <div id="popupModal" class="fixed inset-0 bg-black bg-opacity-60 hidden z-50 flex justify-center items-center">
+    <div class="bg-white p-6 rounded-lg w-11/12 md:w-1/3 relative shadow-lg">
+      <button onclick="closePopup()" class="absolute top-2 right-3 text-black text-xl hover:text-red-500">&times;</button>
+      <div id="popupContent">Loading...</div>
+    </div>
+  </div>
+
+  <!-- Modal Script -->
+  <script>
+    function openPopup(url) {
+      fetch(url)
+        .then(res => res.text())
+        .then(html => {
+          document.getElementById("popupContent").innerHTML = html;
+          document.getElementById("popupModal").classList.remove("hidden");
+        })
+        .catch(err => {
+          document.getElementById("popupContent").innerHTML = "Failed to load.";
+        });
+    }
+
+    function closePopup() {
+      document.getElementById("popupModal").classList.add("hidden");
+      document.getElementById("popupContent").innerHTML = "";
+    }
+
+    //image 
+  const heroSection = document.getElementById("heroSection");
+  const bgImages = [
+    "/images/hero1.jpg",
+    "/images/hero2.jpg",
+    "/images/hero3.jpg"
+  ];
+  let index = 0;
+
+  setInterval(() => {
+    index = (index + 1) % bgImages.length;
+    heroSection.style.backgroundImage = `url('${bgImages[index]}')`;
+  }, 3000);
+
+  </script>
+
+</body>
+</html>
